@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{{name}} · {{branch}}</title>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background:#f4f2ee; color:#22201e; line-height:1.6;
+    padding:0 0 28px;
+  }
+  .wrap { max-width:520px; margin:0 auto; padding:0 16px; }
+
+  /* 首屏 */
+  .hero { background:#22201e; color:#fff; padding:34px 0 30px; }
+  .hero .kicker { font-size:12px; color:rgba(255,255,255,.55); }
+  .hero h1 { font-size:30px; font-weight:700; letter-spacing:-.02em; margin-top:10px; }
+  .hero .branch { font-size:15px; color:rgba(255,255,255,.7); margin-top:2px; }
+  .hero .lead { font-size:17px; margin-top:18px; line-height:1.55; }
+  .hero .facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .hero .fact {
+    font-size:12px; color:#fff; background:rgba(255,255,255,.12);
+    border-radius:999px; padding:5px 12px;
+  }
+
+  /* 分区 */
+  .section { padding-top:28px; }
+  .section h2 { font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a938c; }
+  .section .body { margin-top:10px; font-size:15px; color:#3a3632; }
+  .lines { list-style:none; }
+  .lines li { padding:8px 0; border-bottom:1px solid #e6e1da; font-size:15px; }
+  .lines li:last-child { border-bottom:none; }
+  .lines li .k { color:#9a938c; font-size:13px; margin-right:8px; }
+
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+  .tag {
+    font-size:13px; padding:6px 12px; border-radius:8px;
+    background:#fff; color:#3a3632; box-shadow:0 1px 4px rgba(0,0,0,.05);
+  }
+  .tag.fact { background:#e8f0ea; color:#2c6b45; }
+
+  .note { font-size:13px; color:#8b857e; margin-top:10px; }
+
+  .addr { font-size:15px; }
+  .copy {
+    display:block; width:100%; margin-top:16px; padding:14px 0;
+    border:none; border-radius:12px; background:#22201e; color:#fff;
+    font-size:15px; font-family:inherit; cursor:pointer;
+  }
+  .copy:active { opacity:.85; }
+
+  .foot { text-align:center; font-size:11px; color:#b3ada6; margin-top:28px; }
+
+  .toast {
+    position:fixed; left:50%; bottom:32px; transform:translate(-50%, 12px);
+    background:rgba(34,32,30,.92); color:#fff; font-size:13px;
+    padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s;
+  }
+  .toast.show { opacity:1; transform:translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="name"></h1>
+    <div class="branch" id="branch"></div>
+    <div class="lead" id="lead"></div>
+    <div class="facts" id="facts"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="section">
+    <h2>环境</h2>
+    <ul class="lines" id="space"></ul>
+  </div>
+
+  <div class="section">
+    <h2>适合谁来</h2>
+    <div class="tags" id="bestfor"></div>
+    <div class="tags" id="facility" style="margin-top:12px"></div>
+    <div class="note" id="rules"></div>
+  </div>
+
+  <div class="section">
+    <h2>怎么来</h2>
+    <ul class="lines" id="arrival"></ul>
+    <button class="copy" id="copy">复制地址</button>
+  </div>
+
+  <div class="foot">{{name}} · 由 <a href="https://store.quanttide.com" style="color:#9a938c;text-decoration:none">量潮门店中心</a> 提供</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* 门店信息来自 data/sofa-coffee.json（唯一事实源），由 build.py 注入此页。 */
+const S = {{STORE_JSON}};
+const $ = id => document.getElementById(id);
+const yes = v => v === true;
+const no = v => v === false;
+
+$("kicker").textContent = [S.city, S.zone, S.category].filter(Boolean).join(" · ");
+$("name").textContent = S.name;
+$("branch").textContent = S.branch || "";
+
+/* 一句话：片区 + 停留政策，都从数据取 */
+const leadBits = [];
+if (S.zone) leadBits.push(S.zone.split(" · ").pop().replace("片区", "") + "边");
+if (S.stayPolicy) leadBits.push(S.stayPolicy);
+$("lead").textContent = leadBits.join("，") + "。";
+
+/* 首屏三条事实：人均、预订、饮品 */
+const facts = [];
+if (S.priceRange) facts.push(`人均 ${S.priceRange}`);
+if (no(S.bookingRequired)) facts.push("通常无需预订");
+if (S.menuTags && S.menuTags.length) facts.push(S.menuTags[0]);
+$("facts").innerHTML = facts.map(t => `<span class="fact">${t}</span>`).join("");
+
+/* 环境 */
+const space = [];
+if (S.seatingIndoor) space.push(["店内", S.seatingIndoor]);
+if (S.seatingOutdoor) space.push(["户外", S.seatingOutdoor]);
+if (S.privateRoom !== undefined) space.push(["包间", yes(S.privateRoom) ? "有" : "无独立包间"]);
+$("space").innerHTML = space
+  .map(([k, v]) => `<li><span class="k">${k}</span>${v}</li>`).join("");
+
+/* 适合场景 + 设施 */
+$("bestfor").innerHTML = (S.bestFor || [])
+  .map(t => `<span class="tag">${t}</span>`).join("");
+const fac = [];
+if (yes(S.powerOutlet)) fac.push("有插座");
+if (yes(S.wifi)) fac.push("有 WiFi");
+if (yes(S.smoking)) fac.push("可吸烟");
+if (no(S.smoking)) fac.push("全店禁烟");
+if (yes(S.petAllowed)) fac.push("可带宠物");
+if (no(S.petAllowed)) fac.push("不接待宠物");
+$("facility").innerHTML = fac.map(t => `<span class="tag fact">${t}</span>`).join("");
+
+/* 规则一句话 */
+const rules = [];
+if (yes(S.bookingRequired)) rules.push("建议提前预订");
+if (no(S.minSpend)) rules.push("无低消");
+if (no(S.deposit)) rules.push("无押金");
+if (no(S.invoice)) rules.push("暂不支持开票");
+$("rules").textContent = rules.join(" · ");
+
+/* 怎么来 */
+const arrival = [];
+if (S.address) arrival.push(["地址", S.address]);
+if (S.transit) arrival.push(["公交", S.transit]);
+if (S.hours) arrival.push(["营业", S.hours]);
+if (S.phone) arrival.push(["电话", S.phone]);
+$("arrival").innerHTML = arrival
+  .map(([k, v]) => `<li><span class="k">${k}</span>${v}</li>`).join("");
+const note = document.createElement("div");
+note.className = "note";
+note.textContent = S.notes || "";
+$("arrival").appendChild(note);
+
+/* 复制地址 */
+const toast = $("toast");
+function show(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1800);
+}
+$("copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(S.address).then(
+    () => show("地址已复制"),
+    () => show("复制失败，请长按地址手动复制")
+  );
+});
+</script>
+
+</body>
+</html>

@@ -10,6 +10,11 @@
 
 ## [Unreleased]
 
+### 变更
+
+- `src/lite/` 重做为 SOFA COFFEE（悦达889店）门店宣传站：信息 `data/sofa-coffee.json` 与模板 `templates/store.html` 自 qtstore 移入，`build.py` 生成上线位 `src/index.html`（原梧桐巷咖啡馆经营看板下线）
+- 上线位不再手写：Pages workflow 先跑 `python3 src/lite/build.py` 再发布
+
 ### Removed
 
 - 删除 `prototypes/wutongxiang-coffee-dashboard.html`：与上线位 `src/lite/src/index.html` 同内容，保留单一正本

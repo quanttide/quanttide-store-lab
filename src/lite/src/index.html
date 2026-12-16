@@ -1,308 +1,215 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2b1d16">
-<meta name="description" content="梧桐巷咖啡馆 · 门店经营看板：营业额、客流、客单价、热销商品、库存预警、7天趋势">
-<title>梧桐巷咖啡馆 · 经营看板</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1d16'/%3E%3Cpath d='M14 26 h28 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h-28 z' fill='%23c9803f'/%3E%3Cpath d='M46 28 h5 a5 5 0 0 1 0 10 h-5 z' fill='none' stroke='%23c9803f' stroke-width='3'/%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SOFA COFFEE · 悦达889店</title>
 <style>
-:root{
-  --brand:#2b1d16; --brand2:#5c3a26; --accent:#c9803f; --amber:#ffc93c;
-  --bg:#f4f5f7; --card:#ffffff; --ink:#1f2430; --muted:#7a8194; --line:#e8eaf0;
-  --up:#e02020; --down:#0ea55e; --ok:#0ea55e; --warn:#e6a23c; --danger:#e02020;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;font-size:14px;line-height:1.5;padding-bottom:32px}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background:#f4f2ee; color:#22201e; line-height:1.6;
+    padding:0 0 28px;
+  }
+  .wrap { max-width:520px; margin:0 auto; padding:0 16px; }
 
-/* ===== 顶栏 ===== */
-header{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;padding:18px 0 46px}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.shop{display:flex;align-items:center;gap:10px;flex:1;min-width:0;max-width:calc(100% - 118px)}
-.shop > div{min-width:0;overflow:hidden}
-.logo{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.shop h1{font-size:17px;font-weight:600;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop p{font-size:10px;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.head-right{flex:none;width:110px;text-align:right;font-size:10px;color:rgba(255,255,255,.65)}
-.head-right{text-align:right;font-size:10px;color:rgba(255,255,255,.65);flex:none}
-.head-right b{display:block;color:#fff;font-size:12px;font-weight:500;white-space:nowrap}
-.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3ddc84;margin-right:4px;box-shadow:0 0 6px #3ddc84}
+  /* 首屏 */
+  .hero { background:#22201e; color:#fff; padding:34px 0 30px; }
+  .hero .kicker { font-size:12px; color:rgba(255,255,255,.55); }
+  .hero h1 { font-size:30px; font-weight:700; letter-spacing:-.02em; margin-top:10px; }
+  .hero .branch { font-size:15px; color:rgba(255,255,255,.7); margin-top:2px; }
+  .hero .lead { font-size:17px; margin-top:18px; line-height:1.55; }
+  .hero .facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .hero .fact {
+    font-size:12px; color:#fff; background:rgba(255,255,255,.12);
+    border-radius:999px; padding:5px 12px;
+  }
 
-/* ===== KPI 卡片 ===== */
-.kpis{margin-top:-32px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:var(--card);border-radius:12px;padding:13px 14px;box-shadow:0 2px 10px rgba(31,36,48,.06)}
-.kpi .t{font-size:12px;color:var(--muted)}
-.kpi .v{font-size:24px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi .v small{font-size:13px;font-weight:500;color:var(--muted)}
-.kpi .d{font-size:11px;margin-top:3px;font-variant-numeric:tabular-nums}
-.kpi .d.up{color:var(--up)} .kpi .d.down{color:var(--down)}
-.goal-bar{height:6px;border-radius:3px;background:#eef0f4;margin-top:7px;overflow:hidden}
-.goal-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--amber))}
+  /* 分区 */
+  .section { padding-top:28px; }
+  .section h2 { font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a938c; }
+  .section .body { margin-top:10px; font-size:15px; color:#3a3632; }
+  .lines { list-style:none; }
+  .lines li { padding:8px 0; border-bottom:1px solid #e6e1da; font-size:15px; }
+  .lines li:last-child { border-bottom:none; }
+  .lines li .k { color:#9a938c; font-size:13px; margin-right:8px; }
 
-/* ===== 卡片通用 ===== */
-section.card{background:var(--card);border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(31,36,48,.06)}
-.card h2{font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
-.card h2 .sub{font-size:11px;color:var(--muted);font-weight:400}
-.card h2 .tag{font-size:10px;padding:2px 8px;border-radius:20px;background:#f0f2f6;color:var(--muted);font-weight:400}
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+  .tag {
+    font-size:13px; padding:6px 12px; border-radius:8px;
+    background:#fff; color:#3a3632; box-shadow:0 1px 4px rgba(0,0,0,.05);
+  }
+  .tag.fact { background:#e8f0ea; color:#2c6b45; }
 
-/* ===== 趋势图 ===== */
-.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-#trendChart svg{width:100%;height:auto;display:block;margin-top:6px}
-.bar-label{font:10px sans-serif;fill:var(--muted)}
+  .note { font-size:13px; color:#8b857e; margin-top:10px; }
 
-/* ===== 双列 ===== */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+  .addr { font-size:15px; }
+  .copy {
+    display:block; width:100%; margin-top:16px; padding:14px 0;
+    border:none; border-radius:12px; background:#22201e; color:#fff;
+    font-size:15px; font-family:inherit; cursor:pointer;
+  }
+  .copy:active { opacity:.85; }
 
-/* ===== 热销榜 ===== */
-.rank-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
-.rank-item:last-child{border-bottom:0}
-.rank-no{width:22px;height:22px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#f0f2f6;color:var(--muted)}
-.rank-no.r1{background:#fdeacc;color:#b26a00} .rank-no.r2{background:#eef1f6;color:#5b6b84} .rank-no.r3{background:#fdeae0;color:#b3542a}
-.rank-info{flex:1;min-width:0}
-.rank-name{display:flex;justify-content:space-between;font-size:13px}
-.rank-name b{font-weight:600}
-.rank-name span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-.rank-bar{height:5px;border-radius:3px;background:#eef0f4;margin-top:6px;overflow:hidden}
-.rank-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),#e2a35c)}
+  .foot { text-align:center; font-size:11px; color:#b3ada6; margin-top:28px; }
 
-/* ===== 库存表 ===== */
-.stock-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
-.stock-table th{text-align:left;color:var(--muted);font-weight:500;padding:7px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
-.stock-table td{padding:9px 4px;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
-.stock-table tr:last-child td{border-bottom:0}
-.stock-name{font-size:13px;font-weight:500}
-.stock-name small{display:block;font-size:10px;color:var(--muted);font-weight:400}
-.st{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500}
-.st.ok{background:#e6f7ef;color:var(--ok)} .st.low{background:#fdf3e3;color:var(--warn)} .st.bad{background:#fdeaea;color:var(--danger)} .st.buy{background:#e8f1fd;color:#2b6cb0}
-
-/* ===== 分时客流 ===== */
-#hourChart svg{width:100%;height:auto;display:block}
-
-footer{text-align:center;font-size:11px;color:#9aa0af;margin-top:18px;line-height:1.8}
-@media (max-width:480px){
-  .shop h1{font-size:15px;letter-spacing:0}
-  .shop p{font-size:9px}
-  .head-right b{font-size:11px}
-  .head-right{font-size:9px}
-}
+  .toast {
+    position:fixed; left:50%; bottom:32px; transform:translate(-50%, 12px);
+    background:rgba(34,32,30,.92); color:#fff; font-size:13px;
+    padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s;
+  }
+  .toast.show { opacity:1; transform:translate(-50%, 0); }
 </style>
 </head>
 <body>
 
-<header>
+<div class="hero">
   <div class="wrap">
-    <div class="shop">
-      <div class="logo">☕</div>
-      <div>
-        <h1>梧桐巷咖啡馆 · 经营看板</h1>
-        <p>门店编号 WTX-006 · 营业中 10:00–22:00</p>
-      </div>
-    </div>
-    <div class="head-right">
-      <b id="todayDate">—</b>
-      <span><i class="live-dot"></i>数据更新 22:05</span>
-    </div>
+    <div class="kicker" id="kicker"></div>
+    <h1 id="name"></h1>
+    <div class="branch" id="branch"></div>
+    <div class="lead" id="lead"></div>
+    <div class="facts" id="facts"></div>
   </div>
-</header>
-
-<div class="wrap">
-
-  <!-- KPI -->
-  <div class="kpis">
-    <div class="kpi">
-      <div class="t">今日营业额</div>
-      <div class="v">¥3,286</div>
-      <div class="d up">▲ 较昨日 +12.3%</div>
-    </div>
-    <div class="kpi">
-      <div class="t">客流量</div>
-      <div class="v">187<small> 人</small></div>
-      <div class="d up">▲ 较昨日 +9.4%</div>
-    </div>
-    <div class="kpi">
-      <div class="t">客单价</div>
-      <div class="v">¥17.6</div>
-      <div class="d down">▼ 较昨日 -3.1%</div>
-    </div>
-    <div class="kpi">
-      <div class="t">今日目标 ¥4,000 · 完成率</div>
-      <div class="v">82<small>%</small></div>
-      <div class="goal-bar"><i style="width:82%"></i></div>
-      <div class="d" style="color:var(--muted)">还差 ¥714 达成日目标</div>
-    </div>
-  </div>
-
-  <!-- 近7天趋势 -->
-  <section class="card">
-    <h2>近 7 天营业趋势 <span class="sub">单位：元 · 杯</span></h2>
-    <div class="legend">
-      <span><i style="background:#c9803f"></i>营业额（柱）</span>
-      <span><i style="background:#2b6cb0;border-radius:50%"></i>客流量（线）</span>
-    </div>
-    <div id="trendChart"></div>
-  </section>
-
-  <div class="grid2">
-    <!-- 热销商品 -->
-    <section class="card">
-      <h2>热销商品 TOP5 <span class="tag">今日</span></h2>
-      <div id="rankList"></div>
-    </section>
-
-    <!-- 分时客流 -->
-    <section class="card">
-      <h2>今日分时客流 <span class="sub">10:00 – 22:00</span></h2>
-      <div id="hourChart"></div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px">高峰时段 <b style="color:var(--ink)">14:00–16:00</b> 与 <b style="color:var(--ink)">19:00–21:00</b>，建议错峰备料、加派人手</div>
-    </section>
-  </div>
-
-  <!-- 库存预警 -->
-  <section class="card">
-    <h2>库存预警 <span class="tag">按日均消耗估算</span></h2>
-    <table class="stock-table">
-      <thead><tr><th>原料</th><th>当前库存</th><th>日均消耗</th><th>可售天数</th><th>状态</th></tr></thead>
-      <tbody id="stockBody"></tbody>
-    </table>
-  </section>
-
-  <footer>
-    梧桐巷咖啡馆 · 门店经营后台（示例数据版）<br>
-    数据每日 22:05 结算 · 仅供演示
-  </footer>
 </div>
 
+<div class="wrap">
+  <div class="section">
+    <h2>环境</h2>
+    <ul class="lines" id="space"></ul>
+  </div>
+
+  <div class="section">
+    <h2>适合谁来</h2>
+    <div class="tags" id="bestfor"></div>
+    <div class="tags" id="facility" style="margin-top:12px"></div>
+    <div class="note" id="rules"></div>
+  </div>
+
+  <div class="section">
+    <h2>怎么来</h2>
+    <ul class="lines" id="arrival"></ul>
+    <button class="copy" id="copy">复制地址</button>
+  </div>
+
+  <div class="foot">SOFA COFFEE · 由 <a href="https://store.quanttide.com" style="color:#9a938c;text-decoration:none">量潮门店中心</a> 提供</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-/* ================= 示例数据 ================= */
-var TREND = [
-  { day:'周一', sales:2680, flow:152 },
-  { day:'周二', sales:2915, flow:163 },
-  { day:'周三', sales:2450, flow:140 },
-  { day:'周四', sales:3120, flow:176 },
-  { day:'周五', sales:3540, flow:198 },
-  { day:'周六', sales:4180, flow:232 },
-  { day:'周日', sales:3286, flow:187 }
-];
-var RANKS = [
-  { name:'燕麦拿铁', cups:46, rev:828 },
-  { name:'经典拿铁', cups:39, rev:663 },
-  { name:'美式咖啡', cups:31, rev:434 },
-  { name:'卡布奇诺', cups:24, rev:408 },
-  { name:'焦糖玛奇朵', cups:18, rev:378 }
-];
-var HOURS = [
-  { h:'10', v:6 },{ h:'11', v:11 },{ h:'12', v:18 },{ h:'13', v:15 },
-  { h:'14', v:22 },{ h:'15', v:21 },{ h:'16', v:14 },{ h:'17', v:12 },
-  { h:'18', v:13 },{ h:'19', v:20 },{ h:'20', v:22 },{ h:'21', v:10 },{ h:'22', v:3 }
-];
-var STOCK = [
-  { name:'耶加雪菲 · 咖啡豆', sub:'今日到货 5kg', left:'2.4 kg', use:'1.8 kg', days:'1.3 天', st:'bad', stTxt:'告急' },
-  { name:'鲜牛奶', sub:'冷链保存', left:'8 L', use:'6 L', days:'1.3 天', st:'low', stTxt:'偏低' },
-  { name:'燕麦奶', sub:'OATLY 小方砖', left:'12 盒', use:'4 盒', days:'3 天', st:'ok', stTxt:'正常' },
-  { name:'焦糖酱', sub:'—', left:'0 瓶', use:'0.5 瓶', days:'0 天', st:'buy', stTxt:'补货中' },
-  { name:'可可粉', sub:'法芙娜', left:'600 g', use:'120 g', days:'5 天', st:'ok', stTxt:'正常' },
-  { name:'一次性杯 · 12oz', sub:'含杯盖', left:'380 套', use:'190 套', days:'2 天', st:'low', stTxt:'偏低' }
-];
+/* 门店信息来自 data/sofa-coffee.json（唯一事实源），由 build.py 注入此页。 */
+const S = {
+  "id": "sofa-coffee",
+  "name": "SOFA COFFEE",
+  "branch": "悦达889店",
+  "city": "滁州",
+  "category": "咖啡馆",
+  "zone": "老城 · 南湖片区",
+  "address": "琅琊区育新东路158号 悦达889 9栋206-207（环城路19号，近南湖/老1912）",
+  "transit": "解放小学 / 南大院站步行约5分钟",
+  "seatingIndoor": "有卡座、堂食区，含一架钢琴",
+  "seatingOutdoor": "有店外休闲区域",
+  "privateRoom": false,
+  "bestFor": [
+    "单人久坐",
+    "双人约会",
+    "朋友小聚",
+    "轻办公"
+  ],
+  "priceRange": "35–45 元",
+  "menuTags": [
+    "咖啡",
+    "非咖啡饮品",
+    "甜点"
+  ],
+  "stayPolicy": "可长时间久坐，不赶人",
+  "invoice": false,
+  "bookingRequired": false,
+  "deposit": false,
+  "minSpend": false,
+  "petAllowed": false,
+  "powerOutlet": true,
+  "wifi": true,
+  "smoking": false,
+  "notes": "小桌通常无需预订；大桌/活动建议提前确认"
+};
+const $ = id => document.getElementById(id);
+const yes = v => v === true;
+const no = v => v === false;
 
-/* ================= 日期 ================= */
-(function(){
-  var d = new Date(), w = '日一二三四五六';
-  document.getElementById('todayDate').textContent =
-    d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') +
-    ' 周' + w[d.getDay()];
-})();
+$("kicker").textContent = [S.city, S.zone, S.category].filter(Boolean).join(" · ");
+$("name").textContent = S.name;
+$("branch").textContent = S.branch || "";
 
-/* ================= 7 天趋势：柱 + 折线 SVG ================= */
-(function(){
-  var W=700, H=230, padL=44, padR=44, padT=26, padB=30;
-  var innerW = W-padL-padR, innerH = H-padT-padB;
-  var maxS = 4500, maxF = 260;
-  var n = TREND.length, step = innerW/n;
-  var s = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+/* 一句话：片区 + 停留政策，都从数据取 */
+const leadBits = [];
+if (S.zone) leadBits.push(S.zone.split(" · ").pop().replace("片区", "") + "边");
+if (S.stayPolicy) leadBits.push(S.stayPolicy);
+$("lead").textContent = leadBits.join("，") + "。";
 
-  // 横向网格 + 营业额刻度（左）
-  for (var g=0; g<=4; g++){
-    var y = padT + innerH*g/4;
-    s += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#eef0f4" stroke-width="1"/>';
-    s += '<text class="bar-label" x="'+(padL-6)+'" y="'+(y+3)+'" text-anchor="end">'+(maxS*(4-g)/4/1000).toFixed(1)+'k</text>';
-    s += '<text class="bar-label" x="'+(W-padR+6)+'" y="'+(y+3)+'" fill="#2b6cb0">'+(maxF*(4-g)/4)+'</text>';
-  }
-  // 柱（营业额）
-  var pts = [];
-  for (var i=0; i<n; i++){
-    var bw = step*0.42;
-    var x = padL + step*i + (step-bw)/2;
-    var h = TREND[i].sales/maxS*innerH;
-    var y = padT + innerH - h;
-    var last = (i===n-1);
-    s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="5" fill="'+(last?'url(#gToday)':'#c9803f')+'" opacity="'+(last?1:.88)+'"/>';
-    // 营业额标签放在柱内顶部（白字），避免与客流折线标签重叠
-    s += '<text class="bar-label" x="'+(x+bw/2)+'" y="'+(y+14)+'" text-anchor="middle" font-weight="700" style="fill:#fff;stroke:rgba(60,35,15,.45);stroke-width:2.5;paint-order:stroke" font-size="11">'+TREND[i].sales.toLocaleString()+'</text>';
-    s += '<text class="bar-label" x="'+(padL+step*i+step/2)+'" y="'+(H-8)+'" text-anchor="middle">'+TREND[i].day+'</text>';
-    pts.push([padL+step*i+step/2, padT+innerH-TREND[i].flow/maxF*innerH]);
-  }
-  // 折线（客流）
-  var path = pts.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' ');
-  s += '<path d="'+path+'" fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  pts.forEach(function(p,i){
-    var last = i===n-1;
-    s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(last?4.5:3)+'" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>';
-    s += '<text class="bar-label" x="'+p[0]+'" y="'+(p[1]-10)+'" text-anchor="middle" fill="#2b6cb0" font-weight="'+(last?700:400)+'">'+TREND[i].flow+'</text>';
-  });
-  s += '<defs><linearGradient id="gToday" x1="0" y1="0" x2="0" y2="1">'+
-       '<stop offset="0" stop-color="#e2a35c"/><stop offset="1" stop-color="#c9803f"/></linearGradient></defs>';
-  document.getElementById('trendChart').innerHTML = s;
-})();
+/* 首屏三条事实：人均、预订、饮品 */
+const facts = [];
+if (S.priceRange) facts.push(`人均 ${S.priceRange}`);
+if (no(S.bookingRequired)) facts.push("通常无需预订");
+if (S.menuTags && S.menuTags.length) facts.push(S.menuTags[0]);
+$("facts").innerHTML = facts.map(t => `<span class="fact">${t}</span>`).join("");
 
-/* ================= 热销 TOP5 ================= */
-(function(){
-  var maxRev = RANKS[0].rev;
-  var html = '';
-  RANKS.forEach(function(r,i){
-    var pct = Math.round(r.rev/maxRev*100);
-    html += '<div class="rank-item">'+
-      '<div class="rank-no r'+(i+1)+'">'+(i+1)+'</div>'+
-      '<div class="rank-info">'+
-        '<div class="rank-name"><b>'+r.name+'</b><span>'+r.cups+' 杯 · ¥'+r.rev.toLocaleString()+'</span></div>'+
-        '<div class="rank-bar"><i style="width:'+pct+'%"></i></div>'+
-      '</div></div>';
-  });
-  document.getElementById('rankList').innerHTML = html;
-})();
+/* 环境 */
+const space = [];
+if (S.seatingIndoor) space.push(["店内", S.seatingIndoor]);
+if (S.seatingOutdoor) space.push(["户外", S.seatingOutdoor]);
+if (S.privateRoom !== undefined) space.push(["包间", yes(S.privateRoom) ? "有" : "无独立包间"]);
+$("space").innerHTML = space
+  .map(([k, v]) => `<li><span class="k">${k}</span>${v}</li>`).join("");
 
-/* ================= 分时客流 ================= */
-(function(){
-  var W=340, H=150, padT=18, padB=24, padL=6, padR=6;
-  var innerW=W-padL-padR, innerH=H-padT-padB;
-  var maxV=24, n=HOURS.length, step=innerW/n;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-  HOURS.forEach(function(d,i){
-    var bw=step*0.58;
-    var x=padL+step*i+(step-bw)/2;
-    var h=d.v/maxV*innerH, y=padT+innerH-h;
-    var peak = (d.v>=20);
-    s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(peak?'#c9803f':'#dcc9ae')+'"/>';
-    if(d.v>=10) s+='<text class="bar-label" x="'+(x+bw/2)+'" y="'+(y-5)+'" text-anchor="middle">'+d.v+'</text>';
-    s+='<text class="bar-label" x="'+(padL+step*i+step/2)+'" y="'+(H-6)+'" text-anchor="middle">'+d.h+'</text>';
-  });
-  s+='</svg>';
-  document.getElementById('hourChart').innerHTML=s;
-})();
+/* 适合场景 + 设施 */
+$("bestfor").innerHTML = (S.bestFor || [])
+  .map(t => `<span class="tag">${t}</span>`).join("");
+const fac = [];
+if (yes(S.powerOutlet)) fac.push("有插座");
+if (yes(S.wifi)) fac.push("有 WiFi");
+if (yes(S.smoking)) fac.push("可吸烟");
+if (no(S.smoking)) fac.push("全店禁烟");
+if (yes(S.petAllowed)) fac.push("可带宠物");
+if (no(S.petAllowed)) fac.push("不接待宠物");
+$("facility").innerHTML = fac.map(t => `<span class="tag fact">${t}</span>`).join("");
 
-/* ================= 库存表 ================= */
-(function(){
-  var html='';
-  STOCK.forEach(function(r){
-    html+='<tr><td><div class="stock-name">'+r.name+'<small>'+r.sub+'</small></div></td>'+
-      '<td>'+r.left+'</td><td>'+r.use+'/天</td><td>'+r.days+'</td>'+
-      '<td><span class="st '+r.st+'">'+r.stTxt+'</span></td></tr>';
-  });
-  document.getElementById('stockBody').innerHTML=html;
-})();
+/* 规则一句话 */
+const rules = [];
+if (yes(S.bookingRequired)) rules.push("建议提前预订");
+if (no(S.minSpend)) rules.push("无低消");
+if (no(S.deposit)) rules.push("无押金");
+if (no(S.invoice)) rules.push("暂不支持开票");
+$("rules").textContent = rules.join(" · ");
+
+/* 怎么来 */
+const arrival = [];
+if (S.address) arrival.push(["地址", S.address]);
+if (S.transit) arrival.push(["公交", S.transit]);
+if (S.hours) arrival.push(["营业", S.hours]);
+if (S.phone) arrival.push(["电话", S.phone]);
+$("arrival").innerHTML = arrival
+  .map(([k, v]) => `<li><span class="k">${k}</span>${v}</li>`).join("");
+const note = document.createElement("div");
+note.className = "note";
+note.textContent = S.notes || "";
+$("arrival").appendChild(note);
+
+/* 复制地址 */
+const toast = $("toast");
+function show(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1800);
+}
+$("copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(S.address).then(
+    () => show("地址已复制"),
+    () => show("复制失败，请长按地址手动复制")
+  );
+});
 </script>
 
 </body>
